@@ -1,0 +1,7 @@
+# Pumphouse and CI run these commands from the root of the repo, in this order.
+setup: "true"
+lint: test -z "$(grep -l '[[:blank:]]$' public/index.html)"
+test: grep -q '<title>todo-python</title>' public/index.html
+build: "true"
+# This path has to answer with status 200 once the site is ready.
+health: /
