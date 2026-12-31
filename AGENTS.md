@@ -1,6 +1,6 @@
 # Working on todo-python
 
-This is a new project. It serves one static page and has no language, framework, or database yet. The first change proposes them in its `spec.md`, and its code replaces the placeholder.
+This project is a Python web application for tracking today's tasks using Flask and Gunicorn.
 
 ## Contract with Pumphouse
 
@@ -11,8 +11,13 @@ This is a new project. It serves one static page and has no language, framework,
 
 ## Conventions
 
-There are none yet. Add them here as the project grows.
+- Dependencies are declared in `requirements.in` and pinned with hashes in `requirements.txt`.
+- Generate or update `requirements.txt` using `pip-compile --generate-hashes requirements.in -o requirements.txt`.
+- The setup command creates a virtual environment in `.venv` and installs dependencies with `.venv/bin/pip install --require-hashes -r requirements.txt`.
+- Run tests with `.venv/bin/python3 -m pytest` so that the project root is included in `sys.path`.
+- Run linter with `.venv/bin/ruff check .`.
+- In-memory tasks reset when the server restarts, and Gunicorn must run with a single worker (`-w 1`) to share state across requests.
 
 ## Known mistakes
 
-None yet.
+- Running `.venv/bin/pytest` directly without root in `sys.path` fails with `ModuleNotFoundError: No module named 'src'`. Use `.venv/bin/python3 -m pytest` instead.
